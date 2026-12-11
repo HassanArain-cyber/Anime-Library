@@ -1,4 +1,4 @@
-const CACHE='anime-library-shell-v14',IMAGES='anime-library-images-v1',SHELL=['./index.html','./importer.js?v=14','./cloud.js?v=14','./manifest.webmanifest','./icon.svg'];
+const CACHE='anime-library-shell-v15',IMAGES='anime-library-images-v1',SHELL=['./index.html','./importer.js?v=15','./cloud.js?v=15','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(SHELL.map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('anime-library-shell-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
 async function boundedFetch(r,ms=4500){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{return await fetch(r,{signal:c.signal})}finally{clearTimeout(t)}}
